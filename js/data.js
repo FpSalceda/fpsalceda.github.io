@@ -364,15 +364,14 @@ const SIDE_LINKS = [
   {
     label: "Fondo Social Europeo",
     url: "https://european-social-fund-plus.ec.europa.eu/es",
-    icon: "flag",
+    img: "./images/icono-fse.svg",
     external: true,
   },
-  { label: "Mirador", url: "https://mirador.murciaeduca.es/", icon: "monitor", external: true },
-  { label: "Telegram", url: "#/telegram", icon: "send", external: false },
+  { label: "Mirador", url: "https://mirador.murciaeduca.es/", img: "./images/logo-mirador.png", external: true },
   {
     label: "Llegarás alto",
     url: "https://llegarasalto.com/ofertafp/oferta/familias",
-    icon: "rocket",
+    img: "./images/logo-llegaras.png",
     external: true,
   },
 ];

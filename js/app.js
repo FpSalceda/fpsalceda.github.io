@@ -210,7 +210,7 @@ function renderSideBanner(visible) {
   }
   el.innerHTML = SIDE_LINKS.map(
     (l) => `<a class="side-link" href="${l.url}" ${l.external ? 'target="_blank" rel="noopener"' : ""}>
-      ${IC[l.icon] || IC.external}<span>${esc(l.label)}</span></a>`
+      ${l.img ? `<img class="side-icon" src="${l.img}" alt="" loading="lazy" />` : IC[l.icon] || IC.external}<span>${esc(l.label)}</span></a>`
   ).join("");
   el.classList.add("visible");
 }
@@ -313,7 +313,6 @@ async function pageHome(main) {
     <!-- Hero: vídeo promocional en lugar de la animación -->
     <section class="hero">
       <div class="hero-left">
-        <p class="kicker reveal">${esc(CENTRO.nombreLargo)} — ${esc(CENTRO.localidad)}</p>
         <h1 class="reveal">Tu futuro<br /><em>empieza</em> aquí</h1>
         <p class="lede reveal">Centro concertado de Formación Profesional en Las Torres de Cotillas. FP de Grado Medio y Grado Básico con salida directa al mundo laboral.</p>
         <div class="hero-ctas reveal">
