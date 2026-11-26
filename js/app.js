@@ -276,39 +276,6 @@ async function pageHome(main) {
     )
     .join("");
 
-  const cicloCards = CICLOS.map(
-    (c, i) => `
-      <a class="card reveal" href="#/estudios">
-        <span class="card-head">
-          <span class="card-kicker">${esc(c.tipo)}</span>
-          <span class="card-num">${String(i + 1).padStart(2, "0")}</span>
-        </span>
-        <h3>${esc(c.nombre)}</h3>
-        <p>${esc(c.descripcion)}</p>
-      </a>`
-  ).join("");
-
-  const gestiones = [
-    { to: "/telegram", label: "Telegram", desc: "Canal oficial de avisos del centro", icon: "send" },
-    { to: "/encuestas", label: "Encuestas de evaluación", desc: "Tu opinión mejora el centro", icon: "clipboard" },
-    { to: "/libros-de-texto", label: "Libros de texto", desc: "Listados por ciclo, curso 2026-2027", icon: "book" },
-    { to: "/secretaria", label: "Secretaría", desc: "Trámites, certificados y matrícula", icon: "doc" },
-    { to: "/horario-calendario", label: "Horario y calendario", desc: "Horario lectivo y calendario escolar", icon: "calendar" },
-    { to: "/estudios", label: "Estudios impartidos", desc: "Nuestros cinco ciclos formativos", icon: "target" },
-  ]
-    .map(
-      (g, i) => `
-      <a class="card reveal" href="#${g.to}">
-        <span class="card-head">
-          <span style="color:var(--orange)">${IC[g.icon]}</span>
-          <span class="card-num">${["I","II","III","IV","V","VI"][i]}.</span>
-        </span>
-        <h3>${esc(g.label)}</h3>
-        <p>${esc(g.desc)}</p>
-      </a>`
-    )
-    .join("");
-
   main.innerHTML = `
     <!-- Hero: vídeo promocional en lugar de la animación -->
     <section class="hero">
@@ -336,66 +303,6 @@ async function pageHome(main) {
           <a href="#/noticias" class="btn-outline">Ver todas las noticias ${IC.arrow}</a>
         </div>
         <div class="news-list">${newsRows}</div>
-      </div>
-    </section>
-
-    <!-- Filosofía -->
-    <section class="section-block" aria-labelledby="t-filosofia">
-      <div class="container-x">
-        <div style="display:grid;gap:44px" class="filosofia-grid">
-          <div class="reveal">
-            <span class="section-badge">Nuestra filosofía</span>
-            <h2 class="section-title" id="t-filosofia">Formación profesional<br />con salida garantizada</h2>
-          </div>
-          <div class="reveal section-lede" style="max-width:52rem">
-            <p>Desde 1978, el Centro de Formación Profesional Ntra. Sra. de la Salceda forma a jóvenes en Las Torres de Cotillas y pedanías aledañas. Somos un centro privado concertado con la Consejería de Educación de la Región de Murcia, especializado en Ciclos Formativos de Grado Medio y Grado Básico. Nuestra enseñanza es oficial y gratuita, con cofinanciación del Fondo Social Europeo.</p>
-          </div>
-        </div>
-        <div class="philo-grid">
-          <div class="philo-card reveal">
-            <h3>Programas académicos</h3>
-            <p>Programas educativos diseñados para desarrollar el máximo potencial de cada estudiante, con docentes especializados y metodologías actualizadas.</p>
-          </div>
-          <div class="philo-card reveal">
-            <h3>Práctica Profesional</h3>
-            <p>Formación directa orientada a la inserción laboral. Aula-empresa y más de 20 empresas colaboradoras de la comarca para experiencia real.</p>
-          </div>
-          <div class="philo-card reveal">
-            <h3>Inclusión y Futuro</h3>
-            <p>FP Básica para quienes necesitan un apoyo especial, y Grado Medio para quienes buscan una cualificación profesional. Cada alumno encuentra su camino.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Programas académicos -->
-    <section class="section-block" aria-labelledby="t-programas">
-      <div class="container-x">
-        <div class="reveal" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px">
-          <div>
-            <span class="section-badge">Programas académicos</span>
-            <h2 class="section-title" id="t-programas">De la FP Básica al Grado Medio</h2>
-            <p class="section-lede">Cinco ciclos formativos diseñados para que encuentres tu vocación profesional, desde la formación más accesible hasta la cualificación técnica.</p>
-          </div>
-        </div>
-        <div class="grid-cards cols-3">
-          ${cicloCards}
-          <a class="card card-orange reveal" href="#/secretaria">
-            <h3>¿No sabes cuál elegir?</h3>
-            <p class="card-cta" style="opacity:1">Te asesoramos en Secretaría ${IC.arrow}</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Gestiones y recursos -->
-    <section class="section-block last" aria-labelledby="t-gestiones">
-      <div class="container-x">
-        <div class="reveal">
-          <span class="section-badge">Gestiones y recursos</span>
-          <h2 class="section-title" id="t-gestiones">Todo lo que necesitas, a un clic</h2>
-        </div>
-        <div class="grid-cards cols-3">${gestiones}</div>
       </div>
     </section>`;
 }
