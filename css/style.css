@@ -26,6 +26,12 @@
 
 html { scroll-behavior: smooth; }
 
+/* Nada puede desbordar el ancho de la pantalla: sin desplazamiento lateral */
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; } /* clip no rompe position: sticky */
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -96,10 +102,12 @@ img, video { max-width: 100%; }
 .copy-mail {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
+  max-width: 100%;
 }
-.copy-mail .mail-addr { font-weight: 600; }
+.copy-mail .mail-addr { font-weight: 600; overflow-wrap: anywhere; }
 .copy-btn {
   display: inline-flex;
   align-items: center;
@@ -392,8 +400,9 @@ section[id] { scroll-margin-top: 170px; }
   padding: 13px 0;
   border-bottom: 1px solid rgba(27, 47, 69, 0.25);
   font-size: 17px;
+  flex-wrap: wrap;
 }
-.kv-row .kv-v { font-family: var(--font-display); font-weight: 600; font-size: 19px; white-space: nowrap; }
+.kv-row .kv-v { font-family: var(--font-display); font-weight: 600; font-size: 19px; }
 .on-navy .kv-row { border-bottom-color: rgba(247, 243, 232, 0.22); }
 .on-navy .kv-row .kv-v { font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
 .kv-row.hl { background: var(--cream-2); padding-left: 10px; padding-right: 10px; }
