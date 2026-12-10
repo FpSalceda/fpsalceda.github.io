@@ -685,7 +685,7 @@ function pageEncuestas(main) {
     </section>
     <section class="section-block last">
       <div class="container-x">
-        <div class="grid-cards" style="grid-template-columns:repeat(2,1fr);gap:24px;background:transparent;border:none;margin-top:0">${groups}</div>
+        <div class="encuestas-grid">${groups}</div>
         <p class="small-note mt-40">Los resultados se analizan en el Consejo Escolar y se incorporan al Plan de Mejora del centro. Gracias por participar.</p>
       </div>
     </section>`;
