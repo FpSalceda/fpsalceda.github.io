@@ -4,6 +4,7 @@
 
 /* ---------- Iconos SVG ---------- */
 const IC = {
+  play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>',
   pin: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
   phone: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
   mail: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
@@ -284,10 +285,12 @@ async function pageHome(main) {
         <p class="lede reveal">Centro concertado de Formación Profesional en Las Torres de Cotillas. FP de Grado Medio y Grado Básico con salida directa al mundo laboral.</p>
         <div class="hero-ctas reveal">
           <a href="#/estudios" class="btn-primary">Descubre nuestros ciclos ${IC.arrow}</a>
+          <button class="btn-outline" id="btn-video-completo" type="button">${IC.play} Ver vídeo completo</button>
         </div>
       </div>
       <div class="hero-right reveal">
-        <video src="./images/video-promocional.mp4" poster="./images/video-poster.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Vídeo promocional del centro"></video>
+        <video src="./images/video-teaser.mp4" poster="./images/video-poster.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Vídeo de presentación del centro"></video>
+        <button class="video-open-badge" id="btn-video-badge" type="button" aria-label="Ver el vídeo completo con sonido">${IC.play} Con sonido · 6 min</button>
         <p class="hero-video-caption">Formación · Práctica · Inserción — Desde 1978</p>
       </div>
     </section>
@@ -305,6 +308,40 @@ async function pageHome(main) {
         <div class="news-list">${newsRows}</div>
       </div>
     </section>`;
+
+  // Botones para abrir el vídeo completo con sonido
+  const abrir = () => openVideoModal();
+  const b1 = document.getElementById("btn-video-completo");
+  const b2 = document.getElementById("btn-video-badge");
+  if (b1) b1.addEventListener("click", abrir);
+  if (b2) b2.addEventListener("click", abrir);
+}
+
+/* Modal con el vídeo completo (audio + controles) */
+function openVideoModal() {
+  if (document.getElementById("video-modal")) return;
+  const m = document.createElement("div");
+  m.className = "video-modal";
+  m.id = "video-modal";
+  m.setAttribute("role", "dialog");
+  m.setAttribute("aria-modal", "true");
+  m.setAttribute("aria-label", "Vídeo completo del centro");
+  m.innerHTML = `
+    <button class="vm-close" type="button" aria-label="Cerrar vídeo">✕ Cerrar</button>
+    <div class="vm-box">
+      <video src="./images/video-completo.mp4" poster="./images/video-completo-poster.jpg" controls autoplay playsinline></video>
+    </div>`;
+  document.body.appendChild(m);
+  const close = () => {
+    const v = m.querySelector("video");
+    if (v) v.pause();
+    m.remove();
+    document.removeEventListener("keydown", onKey);
+  };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  m.addEventListener("click", (e) => { if (e.target === m) close(); });
+  m.querySelector(".vm-close").addEventListener("click", close);
 }
 
 /* ---------- CENTRO ---------- */
@@ -329,6 +366,7 @@ function pageCentro(main) {
         <p class="lede">Conoce nuestras señas de identidad, dónde estamos, los documentos oficiales que nos rigen y el equipo directivo.</p>
         <nav class="subnav" aria-label="Apartados de la sección Centro">
           <a href="#centro-identidad">Identidad y objetivos</a>
+          <a href="#centro-video">Vídeo del centro</a>
           <a href="#centro-localizacion">Localización</a>
           <a href="#centro-documentos">Documentos</a>
           <a href="#centro-equipo">Equipo directivo</a>
@@ -348,6 +386,19 @@ function pageCentro(main) {
           <ol style="padding-left:22px">
             ${CENTRO_INFO.objetivos.map((o) => `<li style="margin-bottom:14px">${esc(o)}</li>`).join("")}
           </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="centro-video">
+      <div class="container-x">
+        <div class="reveal">
+          <p class="h-label">${IC.play} Conócenos por dentro</p>
+          <h2 class="section-title">El centro en vídeo</h2>
+          <p class="section-lede">Seis minutos recorriendo el centro: instalaciones, profesorado de cada familia profesional y alumnado en clase y en prácticas.</p>
+        </div>
+        <div class="video-frame mt-40 reveal">
+          <video src="./images/video-completo.mp4" poster="./images/video-completo-poster.jpg" controls preload="none" aria-label="Vídeo completo de presentación del centro (6 minutos)"></video>
         </div>
       </div>
     </section>
