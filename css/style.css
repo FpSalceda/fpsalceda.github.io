@@ -83,6 +83,14 @@ img, video { max-width: 100%; }
 .topbar .tb-item svg { flex: none; opacity: 0.85; }
 .topbar a.tb-item:hover { text-decoration: underline; }
 .topbar .tb-wa { color: #1d7a34; font-weight: 600; }
+/* Teléfono y WhatsApp siempre en la misma línea */
+.tb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
 
 /* ---------- Botón copiar email ---------- */
 .copy-mail {

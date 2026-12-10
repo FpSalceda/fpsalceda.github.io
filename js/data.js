@@ -361,17 +361,17 @@ const CENTRO_INFO = {
 
 /* ---------- Banner lateral (home) ---------- */
 const SIDE_LINKS = [
-  {
-    label: "Fondo Social Europeo",
-    url: "https://european-social-fund-plus.ec.europa.eu/es",
-    img: "./images/icono-fse.svg",
-    external: true,
-  },
   { label: "Mirador", url: "https://mirador.murciaeduca.es/", img: "./images/logo-mirador.png", external: true },
   {
     label: "Llegarás alto",
     url: "https://llegarasalto.com/ofertafp/oferta/familias",
     img: "./images/logo-llegaras.png",
+    external: true,
+  },
+  {
+    label: "Fondo Social Europeo",
+    url: "https://european-social-fund-plus.ec.europa.eu/es",
+    img: "./images/icono-fse.svg",
     external: true,
   },
 ];

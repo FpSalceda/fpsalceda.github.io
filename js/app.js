@@ -131,9 +131,11 @@ function renderTopbar() {
   <div class="topbar">
     <div class="container-x">
       <span class="tb-item">${IC.pin} ${esc(CENTRO.direccion)}</span>
-      <a class="tb-item" href="tel:+34${CENTRO.telefono.replace(/\s/g, "")}">${IC.phone} ${esc(CENTRO.telefono)}</a>
+      <span class="tb-group">
+        <a class="tb-item" href="tel:+34${CENTRO.telefono.replace(/\s/g, "")}">${IC.phone} ${esc(CENTRO.telefono)}</a>
+        <a class="tb-item tb-wa" href="${CENTRO.whatsapp.url}" target="_blank" rel="noopener">${IC.wa} WhatsApp</a>
+      </span>
       <span class="tb-item">${IC.mail} ${copyMail(CENTRO.email)}</span>
-      <a class="tb-item tb-wa" href="${CENTRO.whatsapp.url}" target="_blank" rel="noopener">${IC.wa} WhatsApp</a>
     </div>
   </div>`;
 }
