@@ -151,7 +151,7 @@ function renderHeader(active) {
           <span class="brand-sub">${esc(CENTRO.localidad)}</span>
         </span>
       </a>
-      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menú ☰</button>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="3.5" y1="7" x2="20.5" y2="7"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="3.5" y1="17" x2="20.5" y2="17"/></svg></button>
       <nav class="main-nav" id="main-nav" aria-label="Navegación principal">${links}</nav>
     </div>`;
   const toggle = document.getElementById("menu-toggle");
