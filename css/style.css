@@ -675,6 +675,8 @@ strong { font-weight: 700; }
   }
   #side-banner.visible .side-link svg { width: 17px; height: 17px; }
   #side-banner.visible .side-link:last-child { border-right: none; }
+  /* El pie deja hueco para la barra inferior fija (solo home, donde existe) */
+  body.is-home #site-footer { padding-bottom: 92px; }
   /* Botón de accesibilidad por encima de la barra inferior */
   :root { --_access-icon-bottom: 64px; }
 }

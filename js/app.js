@@ -1081,6 +1081,7 @@ async function route() {
 
   renderHeader(active);
   renderSideBanner(isHome);
+  document.body.classList.toggle("is-home", isHome);
   document.title = TITULOS[path] || TITULOS["/"];
   bindCopyButtons(document);
   bindReveals(main);
