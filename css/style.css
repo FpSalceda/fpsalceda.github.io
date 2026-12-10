@@ -95,6 +95,7 @@ img, video { max-width: 100%; }
 .copy-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   border: 1.5px solid currentColor;
   background: transparent;
@@ -106,6 +107,9 @@ img, video { max-width: 100%; }
   cursor: pointer;
   border-radius: 999px;
   transition: background 0.15s, color 0.15s;
+  /* Ancho fijo: el texto no cambia el layout al pasar a "Hecho ✓" */
+  min-width: 108px;
+  text-align: center;
 }
 .copy-btn:hover { background: var(--primary); color: var(--cream); border-color: var(--primary); }
 .copy-btn.ok { background: #2e7d32; border-color: #2e7d32; color: #fff; }

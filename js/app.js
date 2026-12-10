@@ -69,7 +69,7 @@ function bindCopyButtons(root) {
       const label = btn.querySelector("span:last-child") || btn;
       const prev = label.textContent;
       btn.classList.add("ok");
-      label.textContent = "¡Copiado!";
+      label.textContent = "Hecho ✓";
       setTimeout(() => {
         btn.classList.remove("ok");
         label.textContent = prev;
