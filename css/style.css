@@ -206,11 +206,11 @@ nav.main-nav a:hover::after, nav.main-nav a.active::after { right: 0; }
   text-transform: uppercase;
   padding: 8px 14px;
 }
-.page-hero { padding: 32px 0 28px; }
+.page-hero { padding: 32px 0 14px; }
 .page-hero h1 { font-size: clamp(40px, 5vw, 60px); font-weight: 600; margin: 26px 0 0; line-height: 1.05; }
 .page-hero .lede { margin-top: 20px; max-width: 46rem; font-size: 19px; color: var(--muted); }
 
-.section-block { padding: 32px 0; }
+.section-block { padding: 16px 0 32px; }
 .section-block.first { padding-top: 0; }
 .section-title { font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; line-height: 1.12; margin: 22px 0 0; }
 .section-lede { color: var(--muted); font-size: 18px; max-width: 44rem; margin-top: 16px; }
@@ -293,8 +293,11 @@ nav.main-nav a:hover::after, nav.main-nav a.active::after { right: 0; }
 .vm-close:hover { background: var(--accent); }
 
 /* Vídeo incrustado (página Centro) */
-.video-frame { border: 1px solid var(--line); background: var(--navy); display: flex; justify-content: center; }
+.video-frame { border: 1px solid var(--line); background: var(--navy); width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
 .video-frame video { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; }
+
+/* Las secciones con ancla no quedan tapadas por la cabecera fija */
+section[id] { scroll-margin-top: 140px; }
 
 /* ---------- HOME: noticias destacadas ---------- */
 .news-list { margin-top: 22px; border-top: 1px solid var(--line); }
