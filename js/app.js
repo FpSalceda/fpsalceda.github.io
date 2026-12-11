@@ -122,8 +122,7 @@ const NAV_ITEMS = [
   { to: "/horario-calendario", label: "Horario y Calendario" },
   { to: "/libros-de-texto", label: "Libros de texto" },
   { to: "/encuestas", label: "Encuestas" },
-  { to: "/telegram", label: "Telegram y Mirador" },
-  { to: "/noticias", label: "Noticias" },
+  { to: "/telegram", label: "Alumnos" },
 ];
 
 function renderTopbar() {
@@ -691,14 +690,14 @@ function pageEncuestas(main) {
     </section>`;
 }
 
-/* ---------- TELEGRAM Y MIRADOR ---------- */
+/* ---------- ALUMNOS (Telegram y Mirador) ---------- */
 function pageTelegram(main) {
   main.innerHTML = `
     <section class="page-hero">
       <div class="container-x">
         <span class="section-badge">Comunicación directa</span>
-        <h1>Telegram y Mirador</h1>
-        <p class="lede">Los dos canales oficiales de comunicación del centro: el canal de Telegram para los avisos del día a día, y Mirador, la plataforma oficial de la Consejería con calificaciones, faltas y horarios.</p>
+        <h1>Alumnos</h1>
+        <p class="lede">Telegram y Mirador son las dos herramientas que utilizamos para que conozcas la información del alumnado. Por Telegram recibirás al momento los avisos del centro: faltas de asistencia, fechas de matrícula, circulares y recordatorios. En Mirador, la plataforma oficial de la Consejería de Educación, puedes consultar en cualquier momento las calificaciones, la asistencia, los horarios y las tutorías de tu hijo o hija.</p>
         <nav class="subnav" aria-label="Apartados de la sección Telegram y Mirador">
           <a href="#tg-telegram">Telegram</a>
           <a href="#tg-mirador">Mirador</a>
@@ -1073,7 +1072,7 @@ const TITULOS = {
   "/horario-calendario": "Horario y calendario — CFP Ntra. Sra. de la Salceda",
   "/libros-de-texto": "Libros de texto — CFP Ntra. Sra. de la Salceda",
   "/encuestas": "Encuestas de evaluación — CFP Ntra. Sra. de la Salceda",
-  "/telegram": "Telegram y Mirador — CFP Ntra. Sra. de la Salceda",
+  "/telegram": "Alumnos — CFP Ntra. Sra. de la Salceda",
   "/noticias": "Noticias — CFP Ntra. Sra. de la Salceda",
   "/admin": "Panel de noticias — CFP Ntra. Sra. de la Salceda",
 };
