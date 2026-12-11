@@ -243,7 +243,7 @@ const HORARIO = {
     { hora: "6ª hora", franja: "13:05 – 14:00" },
   ],
   calendarioUrl: "https://docs.google.com/spreadsheets/d/1h7fRIVXrwkEpizuSKF5jkEmcTN9h4TxD/edit",
-  calendarioPdfUrl: "#", // TODO: sustituir por el PDF con índice y todos los calendarios
+  calendarioPdfUrl: "./documentos/calendario-escolar-2026-27.pdf",
   calendario: [
     { evento: "Inicio del curso 2026-2027", fecha: "Septiembre 2026" },
     { evento: "Navidad (vacaciones)", fecha: "22 dic 2026 – 6 ene 2027" },

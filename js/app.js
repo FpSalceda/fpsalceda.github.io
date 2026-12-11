@@ -610,10 +610,10 @@ function pageHorario(main) {
             <p class="h-label">${IC.calendar} Calendario escolar</p>
             ${cal}
             <div class="mt-40" style="display:flex;flex-direction:column;gap:14px">
-              <a class="btn-outline" href="${HORARIO.calendarioPdfUrl}">Calendarios del curso en PDF ${IC.download}</a>
+              <a class="btn-outline" href="${HORARIO.calendarioPdfUrl}" target="_blank" rel="noopener">Calendario escolar en PDF ${IC.download}</a>
               <a class="btn-outline" href="${HORARIO.calendarioUrl}" target="_blank" rel="noopener">Ver calendario completo ${IC.external}</a>
             </div>
-            <p class="small-note mt-20">Estamos preparando un único PDF con índice y todos los calendarios del curso; el enlace se activará en cuanto esté disponible. Fechas orientativas según el calendario escolar oficial de la Región de Murcia. Cualquier cambio se comunicará por el canal de Telegram y en el tablón de anuncios.</p>
+            <p class="small-note mt-20">Calendario oficial del curso 2026-2027 (Resolución de 8 de junio de 2026, BORM 11-06-2026), con los días no lectivos locales de Las Torres de Cotillas. Cualquier cambio se comunicará por el canal de Telegram y en el tablón de anuncios.</p>
           </div>
         </div>
       </div>
