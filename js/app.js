@@ -122,7 +122,7 @@ const NAV_ITEMS = [
   { to: "/horario-calendario", label: "Horario y Calendario" },
   { to: "/libros-de-texto", label: "Libros de texto" },
   { to: "/encuestas", label: "Encuestas" },
-  { to: "/telegram", label: "Telegram" },
+  { to: "/telegram", label: "Telegram y Mirador" },
   { to: "/noticias", label: "Noticias" },
 ];
 
@@ -441,7 +441,7 @@ function pageCentro(main) {
         <div class="reveal">
           <p class="h-label">${IC.doc} Documentación oficial</p>
           <h2 class="section-title">Documentos del centro</h2>
-          <p class="section-lede">Documentos oficiales de organización y funcionamiento, disponibles en la web oficial del centro en murciaeduca.es.</p>
+          <p class="section-lede">Documentos oficiales de organización y funcionamiento del centro, actualizados al curso 2026-2027, en PDF para descargar.</p>
         </div>
         <ul class="doc-list mt-40 reveal" style="border:1px solid var(--line);padding:6px 26px">
           ${docs}
@@ -691,18 +691,22 @@ function pageEncuestas(main) {
     </section>`;
 }
 
-/* ---------- TELEGRAM ---------- */
+/* ---------- TELEGRAM Y MIRADOR ---------- */
 function pageTelegram(main) {
   main.innerHTML = `
     <section class="page-hero">
       <div class="container-x">
         <span class="section-badge">Comunicación directa</span>
-        <h1>Canal de Telegram</h1>
-        <p class="lede">Canal oficial de comunicación del centro. Avisos de secretaría, fechas de matrícula, circulares y novedades importantes, directamente en tu móvil.</p>
+        <h1>Telegram y Mirador</h1>
+        <p class="lede">Los dos canales oficiales de comunicación del centro: el canal de Telegram para los avisos del día a día, y Mirador, la plataforma oficial de la Consejería con calificaciones, faltas y horarios.</p>
+        <nav class="subnav" aria-label="Apartados de la sección Telegram y Mirador">
+          <a href="#tg-telegram">Telegram</a>
+          <a href="#tg-mirador">Mirador</a>
+        </nav>
       </div>
     </section>
 
-    <section class="section-block">
+    <section class="section-block" id="tg-telegram">
       <div class="container-x">
         <div class="grid-cards cols-3" style="margin-top:0">
           <div class="card reveal">
@@ -760,7 +764,50 @@ function pageTelegram(main) {
           <div class="mt-20" style="display:flex;justify-content:center">${copyMail(CENTRO.email)}</div>
         </div>
       </div>
+    </section>
+
+    <!-- MIRADOR -->
+    <section class="section-block last" id="tg-mirador">
+      <div class="container-x">
+        <div class="reveal">
+          <p class="h-label">${IC.monitor} Plataforma oficial de la Consejería</p>
+          <h2 class="section-title">Mirador Murciaeduca</h2>
+          <p class="section-lede">Mirador Murciaeduca (del sistema Plumier XXI) es el portal oficial de la Consejería de Educación de la Región de Murcia. Sirve como canal de comunicación entre los centros educativos, el alumnado y sus familias, y permite consultar de forma centralizada:</p>
+        </div>
+        <div class="split mt-40 reveal">
+          <div>
+            <p class="h-label">${IC.target} Qué puedes consultar</p>
+            <div class="kv-row"><span>Calificaciones</span><span class="kv-v">Notas y historial</span></div>
+            <div class="kv-row"><span>Asistencia</span><span class="kv-v">Faltas y retrasos</span></div>
+            <div class="kv-row"><span>Horarios</span><span class="kv-v">Clases y asignaturas</span></div>
+            <div class="kv-row"><span>Tutorías</span><span class="kv-v">Contacto y citas</span></div>
+            <p class="small-note mt-20">Calificaciones de las distintas evaluaciones e historial académico, registro de faltas y retrasos justificados o injustificados, distribución semanal de clases y contacto con el profesorado para gestionar citas de tutoría.</p>
+          </div>
+          <div>
+            <p class="h-label">${IC.external} Acceso y tutoriales</p>
+            <p style="margin-top:0">Entra en la plataforma con tu usuario (DNI o NIE) y la contraseña facilitada por el centro:</p>
+            <div class="mt-20">
+              <a class="btn-primary" href="https://mirador.murciaeduca.es/" target="_blank" rel="noopener">Entrar en Mirador ${IC.external}</a>
+            </div>
+            <p class="h-label mt-40">${IC.play} Tutoriales en vídeo</p>
+            <ul class="doc-list">
+              <li><a href="https://www.youtube.com/watch?v=LkzBeQ6FIcI" target="_blank" rel="noopener"><span>Mirador: cómo acceder a la plataforma</span>${IC.play}</a></li>
+              <li><a href="https://www.youtube.com/watch?v=mu-8UH-N_zw" target="_blank" rel="noopener"><span>Mirador: olvidé la contraseña</span>${IC.play}</a></li>
+            </ul>
+            <p class="small-note mt-20">Si no recuerdas tu contraseña, el segundo vídeo te guía paso a paso para restablecerla. Para cualquier duda, escríbenos a ${CENTRO.email}.</p>
+          </div>
+        </div>
+      </div>
     </section>`;
+
+  // Anclas internas de la subnavegación (scroll suave sin cambiar el hash de ruta)
+  main.querySelectorAll('.subnav a').forEach((a) => {
+    a.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      const target = main.querySelector(a.getAttribute("href"));
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 }
 
 /* ---------- NOTICIAS ---------- */
@@ -1026,7 +1073,7 @@ const TITULOS = {
   "/horario-calendario": "Horario y calendario — CFP Ntra. Sra. de la Salceda",
   "/libros-de-texto": "Libros de texto — CFP Ntra. Sra. de la Salceda",
   "/encuestas": "Encuestas de evaluación — CFP Ntra. Sra. de la Salceda",
-  "/telegram": "Canal de Telegram — CFP Ntra. Sra. de la Salceda",
+  "/telegram": "Telegram y Mirador — CFP Ntra. Sra. de la Salceda",
   "/noticias": "Noticias — CFP Ntra. Sra. de la Salceda",
   "/admin": "Panel de noticias — CFP Ntra. Sra. de la Salceda",
 };

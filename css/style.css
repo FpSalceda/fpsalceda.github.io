@@ -149,7 +149,7 @@ img, video { max-width: 100%; }
   padding-left: 3vw;
   padding-right: 3vw;
 }
-.brand { display: flex; align-items: center; gap: 18px; text-decoration: none; flex: 0 0 auto; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; flex: 0 0 auto; }
 .brand img { width: 112px; height: 112px; object-fit: contain; }
 .brand .brand-name { font-family: var(--font-display); font-size: 26.5px; font-weight: 600; line-height: 1.15; white-space: nowrap; }
 .brand .brand-sub {
@@ -162,12 +162,12 @@ img, video { max-width: 100%; }
   margin-top: 6px;
 }
 
-nav.main-nav { display: flex; align-items: center; justify-content: flex-end; gap: 11px; flex-wrap: nowrap; }
+nav.main-nav { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: nowrap; }
 nav.main-nav a {
   position: relative;
-  font-size: 11px;
+  font-size: 10.4px;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);

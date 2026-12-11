@@ -335,22 +335,14 @@ const CENTRO_INFO = {
     "Que el alumno adquiera una formación integral de su persona, fomentando en él valores tales como: tolerancia, solidaridad, responsabilidad, compromiso… Valores que fomenten su desarrollo como individuo y le ayuden a afrontar los retos que presenta la sociedad actual.",
   ],
   documentos: [
-    {
-      nombre: "Programación General Anual (P.G.A.)",
-      url: "https://www.murciaeduca.es/cfpntrasradelasalceda/sitio/index.cgi?wid_seccion=1&wid_item=6",
-    },
-    {
-      nombre: "Proyecto Educativo de Centro (P.E.C.)",
-      url: CENTRO.webOficial,
-    },
-    {
-      nombre: "Plan de Convivencia",
-      url: "https://www.murciaeduca.es/cfpntrasradelasalceda/sitio/index.cgi?wid_seccion=1&wid_item=103",
-    },
-    {
-      nombre: "Plan de Contingencia",
-      url: CENTRO.webOficial,
-    },
+    { nombre: "Programación General Anual (P.G.A.)", url: "./documentos/pga-26-27.pdf" },
+    { nombre: "Proyecto Educativo de Centro (P.E.C.)", url: "./documentos/pec-26-27.pdf" },
+    { nombre: "Plan de Convivencia", url: "./documentos/plan-de-convivencia-26-27.pdf" },
+    { nombre: "Plan de Formación de Emergencias (Plan de Contingencia)", url: "./documentos/plan-de-formacion-de-emergencias-26-27.pdf" },
+    { nombre: "Proyecto Curricular", url: "./documentos/proyecto-curricular-fp-26-27.pdf" },
+    { nombre: "Plan de Absentismo Escolar (PRAE)", url: "./documentos/prae-26-27.pdf" },
+    { nombre: "Programaciones didácticas 2026-2027", url: "./documentos/programaciones-didacticas-2026-27.pdf" },
+    { nombre: "Normas de Organización y Funcionamiento del Centro (NOFC)", url: "./documentos/nofc-26-27.pdf" },
   ],
   equipoDirectivo: [
     { cargo: "Dirección", detalle: "Dirección del centro" },
