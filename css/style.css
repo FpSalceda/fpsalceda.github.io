@@ -603,6 +603,13 @@ section[id] { scroll-margin-top: 170px; }
 }
 .footer-legal a { color: var(--muted-on-navy); }
 
+/* Listas de documentos sobre fondo azul */
+.on-navy .doc-list li { border-bottom-color: rgba(247, 243, 232, 0.22); }
+.on-navy .doc-list a { color: var(--cream); }
+.on-navy .doc-list a:hover { background: rgba(247, 243, 232, 0.08); }
+.on-navy .doc-list a svg { color: var(--accent); opacity: 1; }
+.on-navy .small-note a { color: var(--accent); }
+
 /* ---------- Utilidades ---------- */
 .mt-0 { margin-top: 0; }
 .mt-20 { margin-top: 20px; }
