@@ -1221,7 +1221,7 @@ function initAccessibility() {
             icon: "🌐",
             method: () => {
               window.open(
-                "https://fpsalceda-github-io.translate.goog/?_x_tr_sl=es&_x_tr_tl=en&_x_tr_hl=es",
+                "https://translate.google.com/translate?sl=es&tl=en&u=" + encodeURIComponent("https://fpsalceda.github.io/"),
                 "_blank",
                 "noopener"
               );
