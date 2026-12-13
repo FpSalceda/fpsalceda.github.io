@@ -639,12 +639,14 @@ strong { font-weight: 700; }
     background: var(--cream);
     box-shadow: 0 14px 24px rgba(18, 40, 63, 0.12);
     flex-direction: column;
-    align-items: flex-start;
-    padding: 18px 4vw 24px;
-    gap: 14px;
+    align-items: stretch;
+    padding: 12px 4vw 18px;
+    gap: 4px;
   }
   nav.main-nav.open { display: flex; }
-  nav.main-nav a { font-size: 15px; letter-spacing: 0.12em; }
+  /* Cada línea del menú es clicable a todo lo ancho (uso con una mano) */
+  nav.main-nav a { font-size: 15px; letter-spacing: 0.12em; display: block; width: 100%; padding: 13px 6px; }
+  nav.main-nav a::after { bottom: 6px; }
 }
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; }

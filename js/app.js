@@ -241,11 +241,11 @@ function noticiasLocal() {
   return null;
 }
 async function getNoticias() {
+  // Borrador local solo si existe (edición en curso del administrador);
+  // el resto de visitas leen siempre la versión publicada en la web.
   const local = noticiasLocal();
   if (local) return local;
-  const base = await fetchNoticiasJSON();
-  localStorage.setItem(LS_NOTICIAS, JSON.stringify(base));
-  return [...base];
+  return await fetchNoticiasJSON();
 }
 function saveNoticias(list) {
   localStorage.setItem(LS_NOTICIAS, JSON.stringify(list));
@@ -572,7 +572,6 @@ function pageSecretaria(main) {
             <p class="h-label">${IC.download} Documentos y descargas</p>
             <p style="margin-top:0;color:var(--muted)">Impresos y documentación oficial, actualizados desde la web oficial del centro, listos para descargar y entregar en Secretaría.</p>
             ${docGroups}
-            <p class="small-note mt-20"><a href="${SECRETARIA.infoRelevante.url}" target="_blank" rel="noopener"><strong>Información relevante sobre matrículas</strong> ${""}</a>: convalidaciones, convocatoria extraordinaria, anulación de matrícula por inasistencia, pérdida de evaluación continua, número máximo de matrículas y renuncias.</p>
           </div>
         </div>
       </div>
@@ -610,9 +609,8 @@ function pageHorario(main) {
               <li><a href="./documentos/calendarios-clase-2026-27-v1.pdf" target="_blank" rel="noopener"><span>Calendarios de clase por grupos (versión 1)</span>${IC.download}</a></li>
               <li><a href="./documentos/calendarios-clase-2026-27-v2.pdf" target="_blank" rel="noopener"><span>Calendarios de clase por grupos (versión 2)</span>${IC.download}</a></li>
               <li><a href="./documentos/juntas-evaluacion-y-entrega-de-notas-26-27.pdf" target="_blank" rel="noopener"><span>Juntas de evaluación y entrega de notas</span>${IC.download}</a></li>
-              <li><a href="./documentos/calendarios-clase-2026-27-editable.xlsx" target="_blank" rel="noopener"><span>Calendarios de clase (versión editable, Excel)</span>${IC.download}</a></li>
             </ul>
-            <p class="small-note mt-20">De los calendarios de clase hay dos versiones muy parecidas; cuando se confirme la definitiva se retirará la otra. También puedes consultar el <a href="${HORARIO.calendarioUrl}" target="_blank" rel="noopener">calendario completo en línea</a>. Cualquier cambio se comunicará por el canal de Telegram y en el tablón de anuncios.</p>
+            <p class="small-note mt-20">De los calendarios de clase hay dos versiones muy parecidas; cuando se confirme la definitiva se retirará la otra. Cualquier cambio se comunicará por el canal de Telegram y en el tablón de anuncios.</p>
           </div>
         </div>
       </div>
@@ -709,18 +707,18 @@ function pageTelegram(main) {
         <div class="grid-cards cols-3" style="margin-top:0">
           <div class="card reveal">
             <span style="color:var(--orange)">${IC.bell}</span>
-            <h3>Avisos al momento</h3>
-            <p>Fechas de matrícula, cambios de horario, suspensiones de actividades y recordatorios importantes.</p>
+            <h3>Telegram: faltas al instante</h3>
+            <p>Telegram se usa <strong>solo para la comunicación de las faltas de asistencia al instante</strong>: en cuanto se registra una falta o un retraso, te llega el aviso al móvil.</p>
           </div>
           <div class="card reveal">
-            <span style="color:var(--orange)">${IC.megaphone}</span>
-            <h3>Circulares oficiales</h3>
-            <p>Las mismas comunicaciones que Secretaría envía en papel, disponibles en tu móvil al instante.</p>
+            <span style="color:var(--orange)">${IC.wa}</span>
+            <h3>WhatsApp: todo lo demás</h3>
+            <p>Para el resto de comunicaciones —avisos generales, circulares, fechas de matrícula y novedades— está la <strong>comunidad de WhatsApp</strong> del centro.</p>
           </div>
           <div class="card reveal">
             <span style="color:var(--orange)">${IC.shield}</span>
-            <h3>Canal verificado</h3>
-            <p>Es el único canal oficial de Telegram del centro. Desconfía de grupos no oficiales.</p>
+            <h3>Canales verificados</h3>
+            <p>Telegram y la comunidad de WhatsApp son los únicos canales oficiales del centro. Desconfía de grupos no oficiales.</p>
           </div>
         </div>
 
@@ -728,12 +726,11 @@ function pageTelegram(main) {
           <div>
             <p class="h-label">${IC.send} Instala Telegram</p>
             <p style="margin-top:0"><strong>Las faltas de sus hijos e hijas se notificarán en el momento a través de la aplicación Telegram.</strong> Por ello es necesario que la tengan instalada y configurada en sus móviles.</p>
-            <p>Los pasos son muy sencillos:</p>
-            <ol class="steps">
-              <li>Entrar en el <strong>Play Store</strong> o <strong>App Store</strong> de su teléfono.</li>
-              <li>Buscar la palabra <strong>«Telegram»</strong>.</li>
-              <li>Instalar la aplicación.</li>
-            </ol>
+            <p>Descárgala gratis desde la tienda de tu teléfono:</p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px">
+              <a class="btn-primary" href="https://play.google.com/store/apps/details?id=org.telegram.messenger" target="_blank" rel="noopener">Google Play (Android) ${IC.external}</a>
+              <a class="btn-outline" href="https://apps.apple.com/es/app/telegram-messenger/id686449807" target="_blank" rel="noopener">App Store (iPhone) ${IC.external}</a>
+            </div>
           </div>
           <div>
             <p class="h-label">${IC.send} Configúrala la primera vez</p>
@@ -756,9 +753,13 @@ function pageTelegram(main) {
         </div>
 
         <div class="panel-box on-navy mt-40 reveal">
-          <p class="kicker" style="color:var(--accent)">Únete al canal</p>
-          <h2 style="font-size:clamp(28px,3.4vw,44px);margin:14px 0 0">No te pierdas ningún aviso del centro</h2>
-          <p style="max-width:44rem;margin:18px auto 0">El enlace de invitación se facilita en Secretaría y en las circulares de inicio de curso. Si aún no lo tienes, escríbenos a:</p>
+          <p class="kicker" style="color:var(--accent)">Comunidad de WhatsApp</p>
+          <h2 style="font-size:clamp(28px,3.4vw,44px);margin:14px 0 0">Para todo lo demás, la comunidad</h2>
+          <p style="max-width:44rem;margin:18px auto 0">Avisos generales, circulares, fechas de matrícula, actividades y novedades del centro: únete a la comunidad oficial de WhatsApp del centro.</p>
+          <div class="mt-20" style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px">
+            <a class="btn-primary" href="https://chat.whatsapp.com/BWyeXucxNpE56mfNy9zI6r" target="_blank" rel="noopener">Unirme a la comunidad de WhatsApp ${IC.external}</a>
+          </div>
+          <p class="small-note mt-20">El enlace de Telegram se facilita en Secretaría y en las circulares de inicio de curso. Si aún no lo tienes, escríbenos a:</p>
           <div class="mt-20" style="display:flex;justify-content:center">${copyMail(CENTRO.email)}</div>
         </div>
       </div>
@@ -923,17 +924,19 @@ function pageAdmin(main) {
     <section class="page-hero"><div class="container-x">
       <span class="section-badge">Gestión</span>
       <h1>Panel de noticias</h1>
-      <p class="lede"><strong>Cómo publicar:</strong> edita las noticias aquí, pulsa «Descargar noticias.json» y sube ese archivo a la raíz del repositorio en GitHub (<strong>Add file → Upload files</strong>, reemplazando el anterior). En 1-2 minutos aparecerán en la web.</p>
+      <p class="lede"><strong>Cómo publicar:</strong> edita las noticias aquí y pulsa <strong>«Publicar en la web»</strong>: se guardan directamente en el sitio y en 1-2 minutos las ve todo el mundo, desde cualquier dispositivo. La primera vez te pedirá el token de GitHub (se guarda únicamente en este navegador, nunca en la web). Como alternativa, puedes pulsar «Descargar noticias.json» y subir el archivo a GitHub a mano (<strong>Add file → Upload files</strong>, reemplazando el anterior).</p>
       <p class="small-note">¿Un PDF o documento para descargar? Súbelo a Drive, compártelo con enlace público y pega ese enlace en el campo «Enlace» de la noticia.</p>
     </div></section>
     <section class="section-block last"><div class="container-x">
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
         <button class="btn-primary" id="btn-nueva">Nueva noticia</button>
+        <button class="btn-primary" id="btn-publicar">Publicar en la web ${IC.upload || IC.external}</button>
         <button class="btn-outline" id="btn-descargar">Descargar noticias.json ${IC.download}</button>
         <button class="btn-outline" id="btn-reset">Restablecer desde la web</button>
         <button class="btn-outline" id="btn-salir" style="margin-left:auto">Cerrar sesión</button>
       </div>
       <p class="form-ok" id="adm-msg" style="display:none"></p>
+      <p class="small-note" id="adm-borrador" style="display:none;color:#b3261e;font-weight:600">Tienes cambios sin publicar: solo los ves en este dispositivo. Pulsa «Publicar en la web» para compartirlos.</p>
       <form class="form-box mt-40" id="form-noticia" style="display:none;max-width:760px">
         <label>Título <input id="f-titulo" required /></label>
         <label>Resumen <input id="f-resumen" required /></label>
@@ -1033,6 +1036,46 @@ function pageAdmin(main) {
     a.click();
     URL.revokeObjectURL(a.href);
   });
+  // Publicar directamente en la web: commit de noticias.json vía API de GitHub.
+  // El token se pide la primera vez y se guarda SOLO en el navegador del administrador.
+  document.getElementById("btn-publicar").addEventListener("click", async () => {
+    let token = localStorage.getItem("cfp_gh_token");
+    if (!token) {
+      token = prompt("Pega el token de GitHub (se guarda solo en este navegador, nunca en la web):");
+      if (!token) return;
+      localStorage.setItem("cfp_gh_token", token.trim());
+    }
+    const btn = document.getElementById("btn-publicar");
+    btn.disabled = true;
+    showMsg("Publicando…");
+    try {
+      const noticias = await getNoticias();
+      const api = "https://api.github.com/repos/FpSalceda/fpsalceda.github.io/contents/noticias.json";
+      const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
+      const cur = await fetch(api, { headers });
+      if (!cur.ok) throw new Error("HTTP " + cur.status);
+      const { sha } = await cur.json();
+      const content = btoa(unescape(encodeURIComponent(JSON.stringify(noticias, null, 2))));
+      const put = await fetch(api, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({ message: "Noticias actualizadas desde el panel web", content, sha }),
+      });
+      if (!put.ok) throw new Error("HTTP " + put.status);
+      localStorage.removeItem(LS_NOTICIAS);
+      cacheNoticias = null;
+      showMsg("Publicado: en 1-2 minutos estará visible para todos los dispositivos.");
+      renderList();
+    } catch (e) {
+      if (String(e.message).includes("401") || String(e.message).includes("403")) {
+        localStorage.removeItem("cfp_gh_token");
+        showMsg("Token no válido o sin permiso. Vuelve a intentarlo con el token correcto.");
+      } else {
+        showMsg("No se pudo publicar (" + e.message + "). Prueba de nuevo o usa la descarga manual.");
+      }
+    }
+    btn.disabled = false;
+  });
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const noticias = await getNoticias();
@@ -1058,6 +1101,9 @@ function pageAdmin(main) {
   });
 
   renderList();
+
+  // Aviso si hay un borrador local sin publicar
+  document.getElementById("adm-borrador").style.display = noticiasLocal() ? "block" : "none";
 }
 
 /* ============================================================
@@ -1145,6 +1191,41 @@ function initAccessibility() {
       new Accessibility({
         textPixelMode: true,
         modules: { speechToText: false },
+        language: { textToSpeechLang: "es-ES", speechToTextLang: "es-ES" },
+        labels: {
+          resetTitle: "Restablecer",
+          closeTitle: "Cerrar",
+          menuTitle: "Opciones de accesibilidad",
+          increaseText: "aumentar tamaño del texto",
+          decreaseText: "reducir tamaño del texto",
+          increaseTextSpacing: "aumentar espacio entre letras",
+          decreaseTextSpacing: "reducir espacio entre letras",
+          invertColors: "invertir colores",
+          grayHues: "escala de grises",
+          bigCursor: "cursor grande",
+          readingGuide: "guía de lectura",
+          underlineLinks: "subrayar enlaces",
+          textToSpeech: "lectura en voz alta",
+          speechToText: "dictado por voz",
+          disableAnimations: "desactivar animaciones",
+          increaseLineHeight: "aumentar interlineado",
+          decreaseLineHeight: "reducir interlineado",
+          hotkeyPrefix: "Atajo: ",
+        },
+        customFunctions: [
+          {
+            id: "traducir",
+            buttonText: "traducir la página (Google)",
+            icon: "🌐",
+            method: () => {
+              window.open(
+                "https://fpsalceda-github-io.translate.goog/?_x_tr_sl=es&_x_tr_tl=en&_x_tr_hl=es",
+                "_blank",
+                "noopener"
+              );
+            },
+          },
+        ],
       });
     }
   } catch (e) {
