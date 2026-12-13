@@ -313,11 +313,13 @@ const ENCUESTAS = [
   },
   {
     grupo: "Profesorado y equipo directivo",
+    oculto: true,
     items: [
-      {
-        nombre: "Encuestas para profesores y equipo directivo (web oficial del centro)",
-        url: URL_ENCUESTAS_DIRECTIVO,
-      },
+      { nombre: "Para el equipo directivo: sobre tutores y tutoría", url: "https://forms.gle/gTtjMY4DqaaQ5Euv7" },
+      { nombre: "Para el profesorado: sobre la programación didáctica", url: "https://forms.gle/h8xSXLdpKmVdqJLTA" },
+      { nombre: "Para el profesorado: sobre la tutoría", url: "https://forms.gle/cwCDUtpvAcBioHTi7" },
+      { nombre: "Para el profesorado: sobre el equipo directivo", url: "https://forms.gle/Niu4cLYQ5Dp6LRgK7" },
+      { nombre: "Para tutores: sobre la tutoría", url: "https://forms.gle/Tz8fk1S8Aoc8MR6i7" },
     ],
   },
 ];

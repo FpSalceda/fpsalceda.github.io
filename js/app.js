@@ -656,8 +656,9 @@ function pageLibros(main) {
 }
 
 /* ---------- ENCUESTAS ---------- */
-function pageEncuestas(main) {
-  const groups = ENCUESTAS.map(
+function pageEncuestas(main, conProfesorado = false) {
+  const visibles = ENCUESTAS.filter((g) => !g.oculto || conProfesorado);
+  const groups = visibles.map(
     (g) => `
     <div style="border:1px solid var(--line);padding:36px 34px" class="reveal">
       <p class="h-label">${IC.clipboard} ${esc(g.grupo)}</p>
@@ -1117,6 +1118,7 @@ const TITULOS = {
   "/horario-calendario": "Horario y calendario — CFP Ntra. Sra. de la Salceda",
   "/libros-de-texto": "Libros de texto — CFP Ntra. Sra. de la Salceda",
   "/encuestas": "Encuestas de evaluación — CFP Ntra. Sra. de la Salceda",
+  "/encuestasp": "Encuestas de evaluación — CFP Ntra. Sra. de la Salceda",
   "/telegram": "Alumnos — CFP Ntra. Sra. de la Salceda",
   "/noticias": "Noticias — CFP Ntra. Sra. de la Salceda",
   "/admin": "Panel de noticias — CFP Ntra. Sra. de la Salceda",
@@ -1151,9 +1153,9 @@ async function route() {
   } else if (path === "/libros-de-texto") {
     active = "/libros-de-texto";
     pageLibros(main);
-  } else if (path === "/encuestas") {
+  } else if (path === "/encuestas" || path === "/encuestasp") {
     active = "/encuestas";
-    pageEncuestas(main);
+    pageEncuestas(main, path === "/encuestasp");
   } else if (path === "/telegram") {
     active = "/telegram";
     pageTelegram(main);
