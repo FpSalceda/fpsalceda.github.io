@@ -349,7 +349,7 @@ const CENTRO_INFO = {
   equipoDirectivo: [
     { cargo: "Dirección", detalle: "Javier Nicolás Verdú" },
     { cargo: "Jefatura de Estudios", detalle: "Aurora Nicolás Verdú" },
-    { cargo: "Secretaría", detalle: "Mónica Márquez" },
+    { cargo: "Secretaría", detalle: "Marta Fernández Vicente" },
   ],
 };
 
