@@ -347,9 +347,9 @@ const CENTRO_INFO = {
     { nombre: "Normas de Organización y Funcionamiento del Centro (NOFC)", url: "./documentos/nofc-26-27.pdf" },
   ],
   equipoDirectivo: [
-    { cargo: "Dirección", detalle: "Dirección del centro" },
-    { cargo: "Jefatura de Estudios", detalle: "Organización académica y horarios" },
-    { cargo: "Secretaría", detalle: "Gestión administrativa y atención a familias" },
+    { cargo: "Dirección", detalle: "Javier Nicolás Verdú" },
+    { cargo: "Jefatura de Estudios", detalle: "Aurora Nicolás Verdú" },
+    { cargo: "Secretaría", detalle: "Mónica Márquez" },
   ],
 };
 
