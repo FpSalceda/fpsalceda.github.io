@@ -458,7 +458,7 @@ function pageCentro(main) {
         <div class="split mt-40">
           <div>${equipo}</div>
           <div>
-            <p class="h-label">${IC.mail} Contacto directivo</p>
+            <p class="h-label">${IC.mail} Contacto</p>
             <p style="margin-top:0">Escribe al correo corporativo del centro:</p>
             ${copyMail(CENTRO.email)}
             <p class="small-note mt-20">Teléfono: <a href="tel:+34968627319">${esc(CENTRO.telefono)}</a> · Horario de atención: de 9:00 a 14:00, de lunes a viernes.</p>
