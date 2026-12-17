@@ -483,10 +483,9 @@ function pageEstudios(main) {
     `<div class="chips">${lista.map(([m, h]) => `<span>${esc(m)} <em>${h}&nbsp;h</em></span>`).join("")}</div>`;
 
   const ciclos = CICLOS.map(
-    (c, i) => `
+    (c) => `
     <article class="ciclo reveal" id="ciclo-${c.id}">
       <div class="ciclo-main">
-        <span class="ciclo-num">${String(i + 1).padStart(2, "0")}</span>
         <span class="ciclo-tipo">${esc(c.tipo)} · ${esc(c.duracion)}</span>
         <h3>${esc(c.nombre)}</h3>
         <p>${esc(c.descripcion)}</p>
