@@ -234,25 +234,25 @@ nav.main-nav a:hover::after, nav.main-nav a.active::after { right: 0; }
   display: inline-block;
   background: var(--orange);
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  padding: 8px 14px;
+  padding: 9px 16px;
 }
 .page-hero { padding: 32px 0 14px; }
-.page-hero h1 { font-size: clamp(40px, 5vw, 60px); font-weight: 600; margin: 26px 0 0; line-height: 1.05; }
+.page-hero h1 { font-size: clamp(34px, 4.4vw, 50px); font-weight: 600; margin: 26px 0 0; line-height: 1.05; }
 .page-hero .lede { margin-top: 20px; max-width: 46rem; font-size: 19px; color: var(--muted); }
 
 .section-block { padding: 16px 0 32px; }
 .section-block.first { padding-top: 0; }
-.section-title { font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; line-height: 1.12; margin: 22px 0 0; }
+.section-title { font-size: clamp(28px, 3.2vw, 40px); font-weight: 600; line-height: 1.12; margin: 22px 0 0; }
 .section-lede { color: var(--muted); font-size: 18px; max-width: 44rem; margin-top: 16px; }
 
 .kicker {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.35em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -331,7 +331,7 @@ nav.main-nav a:hover::after, nav.main-nav a.active::after { right: 0; }
 .video-frame video { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; }
 
 /* Las secciones con ancla no quedan tapadas por la cabecera fija */
-section[id] { scroll-margin-top: 170px; }
+section[id], article[id] { scroll-margin-top: 170px; }
 
 /* ---------- HOME: noticias destacadas ---------- */
 .news-list { margin-top: 22px; border-top: 1px solid var(--line); }
@@ -399,7 +399,7 @@ section[id] { scroll-margin-top: 170px; }
 
 .h-label {
   display: flex; align-items: center; gap: 10px;
-  font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
   color: var(--orange);
   margin-bottom: 26px;
 }
@@ -451,6 +451,11 @@ section[id] { scroll-margin-top: 170px; }
 .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chips span { border: 1px solid var(--line); padding: 8px 16px; font-size: 15px; font-weight: 500; }
+.chips span em { font-style: normal; font-weight: 700; font-size: 12px; color: var(--orange); }
+.mod-curso {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin: 22px 0 10px;
+}
 .side-list { list-style: none; margin: 0; padding: 0; }
 .side-list li { padding: 7px 0 7px 18px; position: relative; font-size: 16px; color: var(--muted); }
 .side-list li::before { content: "—"; position: absolute; left: 0; }

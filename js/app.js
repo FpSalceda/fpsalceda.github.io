@@ -458,7 +458,7 @@ function pageCentro(main) {
         <div class="split mt-40">
           <div>${equipo}</div>
           <div>
-            <p class="h-label">${IC.mail} Contacto</p>
+            <p class="h-label">${IC.mail} Contacto directivo</p>
             <p style="margin-top:0">Escribe al correo corporativo del centro:</p>
             ${copyMail(CENTRO.email)}
             <p class="small-note mt-20">Teléfono: <a href="tel:+34968627319">${esc(CENTRO.telefono)}</a> · Horario de atención: de 9:00 a 14:00, de lunes a viernes.</p>
@@ -479,9 +479,12 @@ function pageCentro(main) {
 
 /* ---------- ESTUDIOS ---------- */
 function pageEstudios(main) {
+  const modChips = (lista) =>
+    `<div class="chips">${lista.map(([m, h]) => `<span>${esc(m)} <em>${h}&nbsp;h</em></span>`).join("")}</div>`;
+
   const ciclos = CICLOS.map(
     (c, i) => `
-    <article class="ciclo reveal">
+    <article class="ciclo reveal" id="ciclo-${c.id}">
       <div class="ciclo-main">
         <span class="ciclo-num">${String(i + 1).padStart(2, "0")}</span>
         <span class="ciclo-tipo">${esc(c.tipo)} · ${esc(c.duracion)}</span>
@@ -489,8 +492,11 @@ function pageEstudios(main) {
         <p>${esc(c.descripcion)}</p>
         <h4>Qué aprenderás</h4>
         <ul class="check-list">${c.competencias.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <h4>Módulos del programa</h4>
-        <div class="chips">${c.modulos.map((m) => `<span>${esc(m)}</span>`).join("")}</div>
+        <h4>Módulos profesionales</h4>
+        <p class="mod-curso">1.º curso</p>
+        ${modChips(c.modulos.curso1)}
+        <p class="mod-curso">2.º curso</p>
+        ${modChips(c.modulos.curso2)}
       </div>
       <aside class="ciclo-side">
         <h4>Salidas profesionales</h4>
@@ -509,11 +515,15 @@ function pageEstudios(main) {
         <span class="section-badge">Oferta formativa</span>
         <h1>Estudios impartidos</h1>
         <p class="lede">Cinco ciclos formativos oficiales: dos de Grado Medio y tres de Formación Profesional Básica. Enseñanza gratuita, cofinanciada por el Fondo Social Europeo.</p>
+        <nav class="subnav" aria-label="Ciclos formativos impartidos">
+          ${CICLOS.map((c) => `<a href="#ciclo-${c.id}">${esc(c.nombre)}</a>`).join("")}
+        </nav>
       </div>
     </section>
     <section class="section-block last">
       <div class="container-x">
         ${ciclos}
+        <p class="small-note" style="margin-top:36px">Módulos profesionales según la <a href="https://llegarasalto.com" target="_blank" rel="noopener">Guía de Formación Profesional de la Región de Murcia · Llegarás Alto</a>.</p>
         <div class="cta-band reveal">
           <p>¿Te interesa alguno de estos ciclos?</p>
           <div>
@@ -523,6 +533,15 @@ function pageEstudios(main) {
         </div>
       </div>
     </section>`;
+
+  // Anclas internas de la subnavegación (scroll suave sin cambiar el hash de ruta)
+  main.querySelectorAll('.subnav a').forEach((a) => {
+    a.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      const target = main.querySelector(a.getAttribute("href"));
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 }
 
 /* ---------- SECRETARÍA ---------- */
